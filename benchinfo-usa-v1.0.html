@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorpToCorp | Professional Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #7f8c8d;
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto 15px;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Links Section */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .link-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #2c3e50;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .link-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #3498db;
+        }
+        
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: #3498db;
+        }
+        
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 18px;
+            color: white;
+        }
+        
+        .website .link-icon { background-color: #e74c3c; }
+        .whatsapp .link-icon { background-color: #25D366; }
+        .telegram .link-icon { background-color: #0088cc; }
+        .linkedin .link-icon { background-color: #0077b5; }
+        
+        .link-text {
+            flex: 1;
+        }
+        
+        .link-text h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        
+        .link-text p {
+            font-size: 14px;
+            color: #7f8c8d;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .link-arrow {
+            color: #bdc3c7;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .link-item:hover .link-arrow {
+            transform: translateX(5px);
+            color: #3498db;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            width: 100%;
+            margin-top: auto;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            color: #7f8c8d;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #3498db;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .link-item:nth-child(1) { animation: fadeIn 0.5s 0.1s both; }
+        .link-item:nth-child(2) { animation: fadeIn 0.5s 0.2s both; }
+        .link-item:nth-child(3) { animation: fadeIn 0.5s 0.3s both; }
+        .link-item:nth-child(4) { animation: fadeIn 0.5s 0.4s both; }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .link-item {
+                padding: 15px;
+            }
+            
+            .link-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .stats {
+                gap: 20px;
+            }
+        }
+        
+        /* Click effect */
+        .clicked {
+            animation: clickEffect 0.3s;
+        }
+        
+        @keyframes clickEffect {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Copy notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="CorpToCorp Profile" class="profile-pic">
+            <h1>CorpToCorp</h1>
+            <p>Connecting professionals with opportunities. Explore our resources and join our communities for the latest updates.</p>
+        </div>
+        
+        <!-- Stats Section -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">1000+</div>
+                <div class="stat-label">Professionals</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">500+</div>
+                <div class="stat-label">Opportunities</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+        
+        <!-- Links Section -->
+        <div class="links-container">
+            <a href="https://corptocorp.org/bighotlist/benchinfo.php" class="link-item website" target="_blank" id="website-link">
+                <div class="link-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="link-text">
+                    <h3>Website</h3>
+                    <p>Visit our official website for job listings and resources</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="https://whatsapp.com/channel/0029Va8bFtmEquiQ4FPXin32" class="link-item whatsapp" target="_blank" id="whatsapp-link">
+                <div class="link-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="link-text">
+                    <h3>WhatsApp Channel</h3>
+                    <p>Join our WhatsApp channel for instant updates</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="https://telegram.me/corptocorpjobs" class="link-item telegram" target="_blank" id="telegram-link">
+                <div class="link-icon">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div class="link-text">
+                    <h3>Telegram</h3>
+                    <p>Follow our Telegram channel for job alerts</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="https://www.linkedin.com/company/corptocorp" class="link-item linkedin" target="_blank" id="linkedin-link">
+                <div class="link-icon">
+                    <i class="fab fa-linkedin-in"></i>
+                </div>
+                <div class="link-text">
+                    <h3>LinkedIn</h3>
+                    <p>Connect with us on LinkedIn for professional networking</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2023 CorpToCorp. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Link copied to clipboard!
+    </div>
+    
+    <script>
+        // Add click animation to links
+        document.querySelectorAll('.link-item').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Add click animation
+                this.classList.add('clicked');
+                setTimeout(() => {
+                    this.classList.remove('clicked');
+                }, 300);
+                
+                // If user holds Ctrl or Cmd, let the link open normally
+                if (e.ctrlKey || e.metaKey) {
+                    return;
+                }
+                
+                // For mobile/long-press, show option to copy link
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    showCopyOption(this.href, this.id);
+                }
+            });
+        });
+        
+        // Show copy option for mobile users
+        function showCopyOption(url, linkId) {
+            const linkName = document.querySelector(`#${linkId} h3`).textContent;
+            
+            if (confirm(`Open ${linkName} or copy link to clipboard?`)) {
+                // User chose to open
+                window.open(url, '_blank');
+            } else {
+                // User chose to copy
+                copyToClipboard(url);
+            }
+        }
+        
+        // Copy link to clipboard
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            // Show notification
+            showNotification('Link copied to clipboard!');
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Add long-press support for mobile
+        let pressTimer;
+        document.querySelectorAll('.link-item').forEach(link => {
+            link.addEventListener('touchstart', function(e) {
+                pressTimer = setTimeout(() => {
+                    e.preventDefault();
+                    showCopyOption(this.href, this.id);
+                }, 800); // 800ms for long press
+            });
+            
+            link.addEventListener('touchend', function() {
+                clearTimeout(pressTimer);
+            });
+            
+            link.addEventListener('touchmove', function() {
+                clearTimeout(pressTimer);
+            });
+        });
+        
+        // Add interactive stats counter animation
+        window.addEventListener('load', () => {
+            const statValues = document.querySelectorAll('.stat-value');
+            
+            statValues.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50; // 50 steps
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + (target === 24 ? "/7" : "+");
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + (target === 24 ? "/7" : "+");
+                    }
+                }, 30);
+            });
+        });
+    </script>
+</body>
+</html>
